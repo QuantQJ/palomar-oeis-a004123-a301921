@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["OeisA004123A301921.general", "OeisA004123A301921.a004123_exists", "OeisA004123A301921.a004123_periodic", "OeisA004123A301921.a301921_exists", "OeisA004123A301921.a301921_periodic"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

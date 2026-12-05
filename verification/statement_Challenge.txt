@@ -1,0 +1,200 @@
+def OeisA004123A301921.lam : (k : Nat) → Nat :=
+fun (k : Nat) =>
+  @Monoid.exponent.{0}
+    (@Units.{0} (ZMod k)
+      (@Semiring.toMonoid.{0} (ZMod k)
+        (@CommSemiring.toSemiring.{0} (ZMod k) (@CommRing.toCommSemiring.{0} (ZMod k) (ZMod.commRing k)))))
+    (@Units.instMonoid.{0} (ZMod k)
+      (@Semiring.toMonoid.{0} (ZMod k)
+        (@CommSemiring.toSemiring.{0} (ZMod k) (@CommRing.toCommSemiring.{0} (ZMod k) (ZMod.commRing k)))))
+def OeisA004123A301921.IsA004123 : (a : Nat → Int) → Prop :=
+fun (a : Nat → Int) =>
+  @Exists.{1} (PowerSeries.{0} Rat) fun (F : PowerSeries.{0} Rat) =>
+    And
+      (@Eq.{1} (PowerSeries.{0} Rat)
+        (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Rat) (PowerSeries.{0} Rat) (PowerSeries.{0} Rat)
+          (@instHMul.{0} (PowerSeries.{0} Rat) (@MvPowerSeries.instMul.{0, 0} Unit Rat Rat.semiring)) F
+          (@HSub.hSub.{0, 0, 0} (PowerSeries.{0} Rat) (PowerSeries.{0} Rat) (PowerSeries.{0} Rat)
+            (@instHSub.{0} (PowerSeries.{0} Rat)
+              (@SubNegMonoid.toSub.{0} (PowerSeries.{0} Rat)
+                (@AddGroup.toSubNegMonoid.{0} (PowerSeries.{0} Rat)
+                  (@MvPowerSeries.instAddGroup.{0, 0} Unit Rat Rat.addGroup))))
+            (@OfNat.ofNat.{0} (PowerSeries.{0} Rat) (nat_lit 3)
+              (@instOfNatAtLeastTwo.{0} (PowerSeries.{0} Rat) (nat_lit 3)
+                (@AddMonoidWithOne.toNatCast.{0} (PowerSeries.{0} Rat)
+                  (@MvPowerSeries.instAddMonoidWithOne.{0, 0} Unit Rat Rat.semiring))
+                OeisA004123A301921.IsA004123._proof_1))
+            (@HMul.hMul.{0, 0, 0} (PowerSeries.{0} Rat) (PowerSeries.{0} Rat) (PowerSeries.{0} Rat)
+              (@instHMul.{0} (PowerSeries.{0} Rat) (@MvPowerSeries.instMul.{0, 0} Unit Rat Rat.semiring))
+              (@OfNat.ofNat.{0} (PowerSeries.{0} Rat) (nat_lit 2)
+                (@instOfNatAtLeastTwo.{0} (PowerSeries.{0} Rat) (nat_lit 2)
+                  (@AddMonoidWithOne.toNatCast.{0} (PowerSeries.{0} Rat)
+                    (@MvPowerSeries.instAddMonoidWithOne.{0, 0} Unit Rat Rat.semiring))
+                  OeisA004123A301921.IsA004123._proof_2))
+              (@PowerSeries.exp.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)
+                (@Algebra.id.{0} Rat Rat.commSemiring)))))
+        (@OfNat.ofNat.{0} (PowerSeries.{0} Rat) (nat_lit 1)
+          (@One.toOfNat1.{0} (PowerSeries.{0} Rat) (@MvPowerSeries.instOne.{0, 0} Unit Rat Rat.semiring))))
+      (∀ (n : Nat),
+        @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n →
+          @Eq.{1} Rat (@Int.cast.{0} Rat Rat.instIntCast (a n))
+            (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+              (@Nat.cast.{0} Rat Rat.instNatCast
+                (Nat.factorial
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Rat Rat Rat.semiring Rat.semiring
+                  (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)) (PowerSeries.{0} Rat) Rat
+                  (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+                  (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+                  (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                    (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+                  (@Semiring.toModule.{0} Rat Rat.semiring))
+                (PowerSeries.{0} Rat) (fun (x : PowerSeries.{0} Rat) => Rat)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Rat Rat (PowerSeries.{0} Rat) Rat Rat.semiring Rat.semiring
+                  (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+                  (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+                  (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                    (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+                  (@Semiring.toModule.{0} Rat Rat.semiring)
+                  (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)))
+                (@PowerSeries.coeff.{0} Rat Rat.semiring
+                  (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+                    (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))))
+                F)))
+def OeisA004123A301921.cfQ : (v : PowerSeries.{0} Rat) → Nat → Nat → PowerSeries.{0} Rat :=
+fun (v : PowerSeries.{0} Rat) (x x_1 : Nat) =>
+  @Nat.brecOn.{1} (fun (x : Nat) => Nat → PowerSeries.{0} Rat) x (OeisA004123A301921.cfQ._f v) x_1
+def OeisA004123A301921.IsA301921 : (a : Nat → Int) → Prop :=
+fun (a : Nat → Int) =>
+  ∀ (n : Nat),
+    @Exists.{1} Nat fun (d0 : Nat) =>
+      ∀ (d : Nat),
+        @LE.le.{0} Nat instLENat d0 d →
+          @Eq.{1} Rat (@Int.cast.{0} Rat Rat.instIntCast (a n))
+            (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+              (@Nat.cast.{0} Rat Rat.instNatCast (Nat.factorial n))
+              (@DFunLike.coe.{1, 1, 1}
+                (@LinearMap.{0, 0, 0, 0} Rat Rat Rat.semiring Rat.semiring
+                  (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)) (PowerSeries.{0} Rat) Rat
+                  (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+                  (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+                  (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                    (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+                  (@Semiring.toModule.{0} Rat Rat.semiring))
+                (PowerSeries.{0} Rat) (fun (x : PowerSeries.{0} Rat) => Rat)
+                (@LinearMap.instFunLike.{0, 0, 0, 0} Rat Rat (PowerSeries.{0} Rat) Rat Rat.semiring Rat.semiring
+                  (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+                  (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+                  (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                    (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+                  (@Semiring.toModule.{0} Rat Rat.semiring)
+                  (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)))
+                (@PowerSeries.coeff.{0} Rat Rat.semiring n)
+                (OeisA004123A301921.cfQ
+                  (@HSub.hSub.{0, 0, 0} (PowerSeries.{0} Rat) (PowerSeries.{0} Rat) (PowerSeries.{0} Rat)
+                    (@instHSub.{0} (PowerSeries.{0} Rat)
+                      (@SubNegMonoid.toSub.{0} (PowerSeries.{0} Rat)
+                        (@AddGroup.toSubNegMonoid.{0} (PowerSeries.{0} Rat)
+                          (@MvPowerSeries.instAddGroup.{0, 0} Unit Rat Rat.addGroup))))
+                    (@PowerSeries.exp.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)
+                      (@Algebra.id.{0} Rat Rat.commSemiring))
+                    (@OfNat.ofNat.{0} (PowerSeries.{0} Rat) (nat_lit 1)
+                      (@One.toOfNat1.{0} (PowerSeries.{0} Rat) (@MvPowerSeries.instOne.{0, 0} Unit Rat Rat.semiring))))
+                  d (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))
+OeisA004123A301921.general : ∀ (G : PowerSeries.{0} Int) (a : Nat → Int)
+  (ha :
+    ∀ (n : Nat),
+      @Eq.{1} Rat (@Int.cast.{0} Rat Rat.instIntCast (a n))
+        (@HMul.hMul.{0, 0, 0} Rat Rat Rat (@instHMul.{0} Rat Rat.instMul)
+          (@Nat.cast.{0} Rat Rat.instNatCast (Nat.factorial n))
+          (@DFunLike.coe.{1, 1, 1}
+            (@LinearMap.{0, 0, 0, 0} Rat Rat Rat.semiring Rat.semiring
+              (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)) (PowerSeries.{0} Rat) Rat
+              (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+              (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+              (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+              (@Semiring.toModule.{0} Rat Rat.semiring))
+            (PowerSeries.{0} Rat) (fun (x : PowerSeries.{0} Rat) => Rat)
+            (@LinearMap.instFunLike.{0, 0, 0, 0} Rat Rat (PowerSeries.{0} Rat) Rat Rat.semiring Rat.semiring
+              (@MvPowerSeries.instAddCommMonoid.{0, 0} Unit Rat (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring))
+              (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring)
+              (@MvPowerSeries.instModule.{0, 0, 0} Unit Rat Rat Rat.semiring
+                (@Semiring.toAddCommMonoid.{0} Rat Rat.semiring) (@Semiring.toModule.{0} Rat Rat.semiring))
+              (@Semiring.toModule.{0} Rat Rat.semiring)
+              (@RingHom.id.{0} Rat (@Semiring.toNonAssocSemiring.{0} Rat Rat.semiring)))
+            (@PowerSeries.coeff.{0} Rat Rat.semiring n)
+            (@PowerSeries.subst.{0, 0, 0} Rat Rat.commRing Unit Rat Rat.commRing
+              (@Algebra.id.{0} Rat (@CommRing.toCommSemiring.{0} Rat Rat.commRing))
+              (@HSub.hSub.{0, 0, 0} (PowerSeries.{0} Rat) (PowerSeries.{0} Rat) (MvPowerSeries.{0, 0} Unit Rat)
+                (@instHSub.{0} (PowerSeries.{0} Rat)
+                  (@SubNegMonoid.toSub.{0} (PowerSeries.{0} Rat)
+                    (@AddGroup.toSubNegMonoid.{0} (PowerSeries.{0} Rat)
+                      (@MvPowerSeries.instAddGroup.{0, 0} Unit Rat Rat.addGroup))))
+                (@PowerSeries.exp.{0} Rat (@DivisionRing.toRing.{0} Rat Rat.instDivisionRing)
+                  (@Algebra.id.{0} Rat Rat.commSemiring))
+                (@OfNat.ofNat.{0} (PowerSeries.{0} Rat) (nat_lit 1)
+                  (@One.toOfNat1.{0} (PowerSeries.{0} Rat) (@MvPowerSeries.instOne.{0, 0} Unit Rat Rat.semiring))))
+              (@DFunLike.coe.{1, 1, 1}
+                (@RingHom.{0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Rat)
+                  (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                    (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring))
+                  (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Rat)
+                    (@MvPowerSeries.instSemiring.{0, 0} Unit Rat Rat.semiring)))
+                (PowerSeries.{0} Int) (fun (x : PowerSeries.{0} Int) => PowerSeries.{0} Rat)
+                (@RingHom.instFunLike.{0, 0} (PowerSeries.{0} Int) (PowerSeries.{0} Rat)
+                  (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Int)
+                    (@MvPowerSeries.instSemiring.{0, 0} Unit Int Int.instSemiring))
+                  (@Semiring.toNonAssocSemiring.{0} (PowerSeries.{0} Rat)
+                    (@MvPowerSeries.instSemiring.{0, 0} Unit Rat Rat.semiring)))
+                (@PowerSeries.map.{0, 0} Int Int.instSemiring Rat Rat.semiring
+                  (@Int.castRingHom.{0} Rat
+                    (@NonAssocCommRing.toNonAssocRing.{0} Rat (@CommRing.toNonAssocCommRing.{0} Rat Rat.commRing))))
+                G)))))
+  (k : Nat) [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) k] (n : Nat)
+  (hn :
+    ∀ (p : Nat),
+      @LE.le.{0} Nat instLENat
+        (@DFunLike.coe.{1, 1, 1} (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)) Nat
+          (fun (x : Nat) => Nat)
+          (@Finsupp.instFunLike.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+          (Nat.factorization k) p)
+        n),
+  Int.ModEq (@Nat.cast.{0} Int instNatCastInt k)
+    (a (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (OeisA004123A301921.lam k))) (a n)
+OeisA004123A301921.a004123_exists : @Exists.{1} (Nat → Int) fun (a : Nat → Int) => OeisA004123A301921.IsA004123 a
+OeisA004123A301921.a004123_periodic : ∀ (a : Nat → Int) (ha : OeisA004123A301921.IsA004123 a) (k : Nat)
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) k] (n : Nat)
+  (hn1 : @LE.le.{0} Nat instLENat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) n)
+  (hn :
+    ∀ (p : Nat),
+      @LE.le.{0} Nat instLENat
+        (@DFunLike.coe.{1, 1, 1} (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)) Nat
+          (fun (x : Nat) => Nat)
+          (@Finsupp.instFunLike.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+          (Nat.factorization k) p)
+        (@HSub.hSub.{0, 0, 0} Nat Nat Nat (@instHSub.{0} Nat instSubNat) n
+          (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))),
+  And
+    (Int.ModEq (@Nat.cast.{0} Int instNatCastInt k)
+      (a (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (OeisA004123A301921.lam k))) (a n))
+    (Int.ModEq (@Nat.cast.{0} Int instNatCastInt k)
+      (a (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (Nat.totient k))) (a n))
+OeisA004123A301921.a301921_exists : @Exists.{1} (Nat → Int) fun (a : Nat → Int) => OeisA004123A301921.IsA301921 a
+OeisA004123A301921.a301921_periodic : ∀ (a : Nat → Int) (ha : OeisA004123A301921.IsA301921 a) (k : Nat)
+  [@NeZero.{0} Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass) k] (n : Nat)
+  (hn :
+    ∀ (p : Nat),
+      @LE.le.{0} Nat instLENat
+        (@DFunLike.coe.{1, 1, 1} (@Finsupp.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass)) Nat
+          (fun (x : Nat) => Nat)
+          (@Finsupp.instFunLike.{0, 0} Nat Nat (@MulZeroClass.toZero.{0} Nat Nat.instMulZeroClass))
+          (Nat.factorization k) p)
+        n),
+  And
+    (Int.ModEq (@Nat.cast.{0} Int instNatCastInt k)
+      (a (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (OeisA004123A301921.lam k))) (a n))
+    (Int.ModEq (@Nat.cast.{0} Int instNatCastInt k)
+      (a (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) n (Nat.totient k))) (a n))

@@ -1,0 +1,7 @@
+source lean-verified/Proofs/C4Common.lean 216 lines -> OeisA004123A301921/C4Common.lean | identical after undoing the port: True
+source lean-verified/Proofs/A004123.lean 98 lines -> OeisA004123A301921/A004123.lean | identical after undoing the port: True
+source lean-verified/Proofs/A301921.lean 162 lines -> OeisA004123A301921/A301921.lean | identical after undoing the port: True
+ported files that differ from source after undoing the port: []
+.lean files: 10 | without module header: [] | over 10,000 lines: [] | longest: 220 lines
+Challenge.lean: 119 lines, 6556 bytes
+keyword hits outside comments: [('Challenge.lean', 'sorry')]

@@ -1,0 +1,6 @@
+$ grep -rnwE "sorry|axiom|native_decide|admit" --include="*.lean" . (excluding .lake)
+Challenge.lean:86:  sorry
+Challenge.lean:91:  sorry
+Challenge.lean:101:  sorry
+Challenge.lean:107:  sorry
+Challenge.lean:117:  sorry

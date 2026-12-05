@@ -1,0 +1,270 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Period lambda(k) modulo k for integer sequences with e.g.f. G(exp(x) - 1): conjectures of P. Bala in OEIS A004123 and A301921"
+  description: >-
+    Let G be a power series with integer coefficients and a(n) = n! [x^n] G(exp(x) - 1).
+    The formalization proves that for every integer k >= 1, a(n + lambda(k)) == a(n)
+    (mod k) for all n >= e(k), where lambda(k) is the exponent of the group of units of
+    Z/kZ (the Carmichael function, a divisor of phi(k)) and e(k) is the largest exponent
+    in the prime factorization of k. It applies this to two OEIS sequences: A004123
+    (e.g.f. 1/(3 - 2 exp(x)) with offset 0) and A301921 (e.g.f. the continued fraction
+    1/(1 - v/(1 - v^2/(1 - v^3/...))), v = exp(x) - 1, read as the coefficientwise limit
+    of its convergents, whose existence with integer values is also proved). Peter Bala
+    conjectured in both entries that the sequence modulo k is eventually periodic with
+    period dividing phi(k), and in A004123 that the same holds for every e.g.f. G(exp(x)
+    - 1) with G integral. Lean proofs of the phi(k) statements by other people are
+    earlier (see related_formalizations). The statements here have the period lambda(k)
+    and the starting point e(k); the phi(k) statements follow.
+  authors:
+    - "James Campbell Ross Stuart Kerr"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "James Campbell Ross Stuart Kerr"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B50", "11B73", "11A07", "05A15"]
+
+sources:
+  - title: "OEIS A004123: Number of generalized weak orders on n points (sequence, and the conjectures of Peter Bala in its comments)"
+    authors:
+      - "N. J. A. Sloane"
+    contributors:
+      - name: "Peter Bala"
+        role: "problem-proposer"
+    id: "https://oeis.org/A004123"
+    type: "other"
+    location: "https://oeis.org/A004123, comments section, lines signed Peter Bala, Jul 08 2022"
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry states, without proof: "Conjecture: Let k be a
+      positive integer. The sequence obtained by reducing a(n) modulo k is eventually
+      periodic with the period dividing phi(k) = A000010(k). [...] More generally, we
+      conjecture that the same property holds for integer sequences having an e.g.f.
+      of the form G(exp(x) - 1), where G(x) is an integral power series." (Peter Bala,
+      Jul 08 2022; read on 2026-12-05). The Lean theorems have the period lambda(k),
+      which divides phi(k), and an explicit starting point, which is why the
+      relationship is "adapts". The proof is the Lean proof in this repository.
+  - title: "OEIS A301921: Expansion of e.g.f. 1/(1 - (exp(x) - 1)/(1 - (exp(x) - 1)^2/(1 - (exp(x) - 1)^3/(1 - ...)))), a continued fraction (sequence, and the conjecture of Peter Bala in its comments)"
+    authors:
+      - "Ilya Gutkovskiy"
+    contributors:
+      - name: "Peter Bala"
+        role: "problem-proposer"
+    id: "https://oeis.org/A301921"
+    type: "other"
+    location: "https://oeis.org/A301921, comments section, lines signed Peter Bala, Aug 19 2025"
+    relationship: "adapts"
+    note: >-
+      Type: OEIS entry. The entry states, without proof: "Conjecture: Let k be a
+      positive integer. The sequence obtained by reducing a(n) modulo k is eventually
+      periodic with the period dividing phi(k) = A000010(k). [...] Cf. A004123."
+      (Peter Bala, Aug 19 2025; read on 2026-12-05). The Lean theorem has the period
+      lambda(k) and an explicit starting point.
+  - title: "Rigged Horse Numbers and their Modular Periodicity"
+    authors:
+      - "Benjamin Schreyer"
+    id: "arXiv:2409.03799"
+    type: "paper"
+    location: "Corollary 10 (as cited in the written argument of the author of this repository)"
+    relationship: "background"
+    note: >-
+      The abstract of this paper says that the r-Fubini numbers are eventually
+      periodic modulo any modulus and that their maximum period is the Carmichael
+      function of the modulus. The written argument of the author of this repository
+      (comments.md of QuantQJ/oeis-proofs, item "A004123 (comments)") says that it
+      uses the argument of Corollary 10 of this paper for the Fubini numbers A000670.
+      Only the abstract was read when this file was written; the Lean proof was not
+      compared with the paper.
+
+related_formalizations:
+  - id: "https://github.com/QuantQJ/oeis-proofs/tree/68a3540e7bf787f7332b67f20e4e9f3a7b86cc0a/lean-verified"
+    relationship: "adapts"
+    note: >-
+      Source of the proof, by the same author. OeisA004123A301921/C4Common.lean is
+      lean-verified/Proofs/C4Common.lean, OeisA004123A301921/A004123.lean is
+      lean-verified/Proofs/A004123.lean, OeisA004123A301921/A301921.lean is
+      lean-verified/Proofs/A301921.lean of that repository at the commit linked,
+      ported to Lean's module system with no change to statements or proofs
+      (PORTING.md). A written argument by the author is the item "A004123 (comments)"
+      of comments.md in that repository (and "A301921 (comments)", which refers to
+      it). They are not comments of the OEIS entries.
+  - id: "https://github.com/the-omega-institute/trureturing/blob/9da5f2c715485633674da12432b82cb49c05dda5/D5/S1/Recurrence/Periodic/IntegralEgfTotientPeriod.lean"
+    relationship: "independent"
+    note: >-
+      the-omega-institute/trureturing, file IntegralEgfTotientPeriod.lean with
+      StirlingTransformTotientPeriod.lean (commits of 2026-09-10; read at the commit
+      linked). Lean theorems: for every integer sequence g and modulus m > 0, the
+      sequence n! [x^n] G(exp(x) - 1) satisfies a(n + phi(m)) == a(n) (mod m) for all
+      n >= m (bala_conjecture_egf_general), and the case of A004123
+      (bala_conjecture_a004123). The period there is phi(m) and the starting point is
+      n >= m. Earlier than this repository. Here the period is lambda(k) and the
+      starting point is the largest exponent in the factorization of k. A301921 is not
+      in that file. Not compiled or compared in Lean here.
+  - id: "https://github.com/thatnealpatel/proofs/blob/ca5529056d56fe48c7c8065bd95cced24f7d8c73/Proofs/Enumerative/A004123BalaModEventually.lean"
+    relationship: "independent"
+    note: >-
+      thatnealpatel/proofs, file A004123BalaModEventually.lean (first committed
+      2026-10-21; read at the commit linked). Lean theorem a_modEq_eventually: for
+      every k >= 1 there is N with a(n + phi(k)) == a(n) (mod k) for n >= N, for
+      A004123 defined by the Stirling-number formula; it rests on a general theorem of
+      the same repository for weighted Stirling transforms, with period phi(k) and an
+      unspecified N. Earlier than this repository. Here the period is lambda(k) and
+      the starting point is explicit. Not compiled or compared in Lean here.
+  - id: "https://lefttosolve.com/p/oeis-a004123"
+    relationship: "independent"
+    note: >-
+      Lean proof that for every k >= 1 there is N with a(n + phi(k)) == a(n) (mod k)
+      for n >= N, for A004123 and for every sequence Sum_j Stirling2(n,j) j! g(j) with
+      g integral (credited on that page to pattie7703, 2026-11-28; pull request 18578
+      of lefttosolve2/open-math-agents). That page labels the statement "Known result,
+      now proved in Lean". Earlier than this repository. Period phi(k), unspecified N;
+      here the period is lambda(k) and the starting point is explicit. Not compiled or
+      compared in Lean here.
+  - id: "https://lefttosolve.com/p/oeis-a301921"
+    relationship: "independent"
+    note: >-
+      Lean proof that for every k >= 1 there is N with a(n + phi(k)) == a(n) (mod k)
+      for n >= N, for A301921 defined by a Stirling-number formula with the
+      coefficients of the continued fraction (credited on that page to pattie7703,
+      2026-11-28; pull request 18760 of lefttosolve2/open-math-agents). That page
+      labels the statement "Known result, now proved in Lean". Earlier than this
+      repository. Period phi(k), unspecified N; here the period is lambda(k), the
+      starting point is explicit, and the sequence is defined from the continued
+      fraction of the name line. Not compiled or compared in Lean here.
+
+status:
+  scope: >-
+    Five theorems: the general statement for e.g.f. G(exp(x) - 1) with period lambda(k);
+    for A004123 and for A301921, existence of the sequence as defined here and the
+    congruences with periods lambda(k) and phi(k) from an explicit starting point. Not
+    proved: that lambda(k) or the starting point is best possible; that the sequence
+    with e.g.f. 1/(3 - 2 exp(x)) counts generalized weak orders (the name line of
+    A004123).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: "OeisA004123A301921.general"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA004123A301921.a004123_exists"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA004123A301921.a004123_periodic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA004123A301921.a301921_exists"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+    - declaration: "OeisA004123A301921.a301921_periodic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex (model version not recorded)", "Claude (via Claude Code)"]
+      framework: "n/a"
+      tool_setup: "AI coding agents working in a local Lean 4 / Mathlib checkout, directed by the author; the port to Lean's module system and the Challenge/Solution packaging were also done by an AI coding agent"
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    A mix of human direction and AI agents. The Lean proof was written by AI
+    coding agents and compiled locally. No written proof of this statement is
+    an approved comment of the OEIS entry.
+
+fidelity:
+  divergences: >-
+    (1) The entries say "eventually periodic with the period dividing phi(k)". The Lean
+    statements give congruences a(n + lambda(k)) == a(n) and a(n + phi(k)) == a(n) (mod
+    k) for all n from an explicit starting point: n at least every exponent in the prime
+    factorization of k, written "for all p, k.factorization p <= n" (for A004123, which
+    has offset 1, n >= 1 and n - 1 in place of n). That the least period divides phi(k)
+    follows from the congruence with phi(k) but is not stated as a theorem about least
+    periods. (2) lambda(k) is defined as Monoid.exponent of the unit group of ZMod k; it
+    is not in the entries. (3) k >= 1 is the instance argument [NeZero k]. (4) A004123
+    is defined by the formula line "E.g.f. for sequence with offset 0: 1/(3-2*exp(x))"
+    (predicate IsA004123: a(n) = (n-1)! [x^(n-1)] F with F*(3 - 2 exp(x)) = 1), not by
+    the name line; a(0) is unconstrained. (5) The continued fraction of A301921 is read
+    as the coefficientwise limit of its convergents (predicate IsA301921: for every n,
+    a(n) = n! [x^n] of the convergent with d levels for all large d); a301921_exists
+    proves that such an integer sequence exists. (6) "e.g.f. G(exp(x) - 1)" is written
+    a(n) = n! [x^n] of the substitution of exp(x) - 1 in G, computed over the rational
+    numbers, for all n >= 0.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No written proof of these statements has been reviewed or approved by OEIS editors.
+    The Lean statements have not been reviewed by a third party. Mechanical checks by
+    the author's tools are recorded in verification/: full build, axioms of the
+    theorems, keyword search, check of the port, and comparison of the elaborated
+    Challenge and Solution statements. Comparator was not run locally.
+
+alignment:
+  namespace: "OeisA004123A301921"
+  statements:
+    - source: "OEIS A004123, comment of Peter Bala, Jul 08 2022, second part (e.g.f. G(exp(x) - 1)), with period lambda(k)"
+      lean: "OeisA004123A301921.general"
+      module: "Solution"
+      status: "proved"
+      note: "Period lambda(k) and explicit starting point; see fidelity.divergences."
+    - source: "Existence of an integer sequence with the e.g.f. 1/(3 - 2 exp(x)) of A004123 (offset 0)"
+      lean: "OeisA004123A301921.a004123_exists"
+      module: "Solution"
+      status: "proved"
+      note: "Shows that the hypothesis of a004123_periodic can be satisfied."
+    - source: "OEIS A004123, comment of Peter Bala, Jul 08 2022, first part, with periods lambda(k) and phi(k)"
+      lean: "OeisA004123A301921.a004123_periodic"
+      module: "Solution"
+      status: "proved"
+      note: "Sequence taken from the e.g.f. line; explicit starting point; see fidelity.divergences."
+    - source: "Existence of the coefficientwise limit of the convergents of the continued fraction of A301921, with integer values"
+      lean: "OeisA004123A301921.a301921_exists"
+      module: "Solution"
+      status: "proved"
+      note: "Shows that the hypothesis of a301921_periodic can be satisfied."
+    - source: "OEIS A301921, comment of Peter Bala, Aug 19 2025, with periods lambda(k) and phi(k)"
+      lean: "OeisA004123A301921.a301921_periodic"
+      module: "Solution"
+      status: "proved"
+      note: "Continued fraction read as a limit of convergents; explicit starting point; see fidelity.divergences."
+
+acknowledgements: "Mathlib; the OEIS and its editors; Peter Bala for the conjectures, N. J. A. Sloane and Ilya Gutkovskiy for the sequences; the authors of the earlier Lean proofs of the phi(k) statements (the-omega-institute/trureturing, thatnealpatel/proofs, pattie7703)."
